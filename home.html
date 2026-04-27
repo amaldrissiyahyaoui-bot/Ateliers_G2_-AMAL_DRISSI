@@ -1,0 +1,10 @@
+{% extends 'base/base.html' %}
+{% block title %}Accueil - SimpliCulinary{% endblock %}
+{% block content %}
+<div class="container my-5 text-center">
+    <h1 class="display-4 fw-bold">Bienvenue dans SimpliCulinary</h1>
+    <p class="lead text-muted mt-3">Découvrez notre sélection de produits culinaires haut de gamme.</p>
+    <a href="{% url 'products_list' %}" class="btn btn-dark btn-lg mt-3">
+        <i class="fa-solid fa-utensils me-2"></i>Voir nos produits
+    </a>
+</div>

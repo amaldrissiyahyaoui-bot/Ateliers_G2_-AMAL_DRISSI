@@ -1,0 +1,36 @@
+{% extends 'base/base.html' %}
+{% block title %}Produits{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <h1>Nos Produits</h1>
+    <div class="row">
+        {% for product in produits %}
+        <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3 py-3">
+            <div class="card bg-light my-3 p-3 rounded" style="height: 100%;">
+                <a href="{% url 'product_detail' product.id %}">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/300x180?text=No+Image" class="card-img-top" alt="{{ product.name }}">
+                    {% endif %}
+                </a>
+                <div class="card-body">
+                    <div class="card-title" style="height: 60px;">
+                        <a href="{% url 'product_detail' product.id %}" class="text-decoration-none">
+                            <strong>{{ product.name }}</strong>
+                        </a>
+                    </div>
+                    <div class="card-text">
+                        <h3>{{ product.price }} MAD</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="text-muted">Aucun produit disponible. <a href="/admin/products/product/add/">Ajouter des produits</a></p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
